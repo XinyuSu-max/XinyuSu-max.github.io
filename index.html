@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苏鑫雨 Xinyu Su</title>
+<link rel="stylesheet" href="style.css?v=47">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="night">
+<canvas id="stage"></canvas>
+
+<header class="top">
+  <a class="name" href="#k0">苏鑫雨 <span>Xinyu Su</span></a>
+  <nav>
+    <button id="openQuick">速览</button>
+  </nav>
+</header>
+
+<!-- 开场 -->
+<section class="intro" id="introCopy">
+  <p class="hello"><i></i><span id="hello">你好，我是</span></p>
+  <h1 class="brush" aria-label="Xinyu Su 苏鑫雨"><svg viewBox="0 0 580 316" aria-hidden="true">
+    <filter id="crayon" x="-6%" y="-8%" width="112%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="13" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.72" result="ga"/>
+      <feComposite in="d" in2="ga" operator="in"/>
+    </filter>
+    <g filter="url(#crayon)"><path pathLength="1" style="--i:0" d="M22 26 L94 128"/><path pathLength="1" style="--i:1" d="M92 24 L26 132"/><path pathLength="1" style="--i:2" d="M150 26 L147 130"/><path pathLength="1" style="--i:3" d="M206 131 L209 27 L276 127 L281 25"/><path pathLength="1" style="--i:4" d="M334 25 L380 76"/><path pathLength="1" style="--i:5" d="M428 23 L380 76 L376 132"/><path pathLength="1" style="--i:6" d="M476 26 L475 92 Q478 131 517 131 Q556 130 556 92 L558 24"/><path pathLength="1" style="--i:7" d="M258 196 Q238 178 212 185 Q184 194 194 220 Q203 238 230 242 Q262 249 256 272 Q247 294 218 289 Q198 285 187 270"/><path pathLength="1" style="--i:8" d="M312 184 L311 250 Q314 289 353 289 Q392 288 392 250 L394 182"/></g>
+  </svg></h1>
+  <p class="role">苏鑫雨<i></i>AI 产品经理 · 建筑学出身</p>
+  <p class="tagline">教 AI 读懂空间，<br>再把空间生成出来。</p>
+  <p class="story">这栋楼是我读研时的设计。<br>现在，我把这几年做的东西都搬了进去。</p>
+  <div class="cta">
+    <button class="go" id="goSection"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 16.5V8l6.5-4.5L16.5 8v8.5z"/><path d="M10 1v18" stroke-dasharray="2 2.2"/></svg><span>剖开这栋楼</span></button>
+    <span class="or">或者直接往下滚</span>
+  </div>
+</section>
+<!-- 封面底部的图签 -->
+<footer class="plate" id="plate">
+  <div><small>这栋楼</small>苏州葑门横街更新设计</div>
+  <div class="inside"><small>楼里有</small><button data-cat="product">产品</button><button data-cat="paper">论文</button><button data-cat="life">生活</button><button data-cat="about">简介</button></div>
+  <div><small>最近</small>HiSQ-Bench · eCAADe 2026</div>
+</footer>
+
+<!-- 章节卡片 -->
+<aside class="card" id="card" hidden>
+  <p class="eyebrow" id="cardEyebrow"></p>
+  <h2 id="cardTitle"></h2>
+  <p class="period" id="cardPeriod"></p>
+  <p class="body" id="cardBody"></p>
+  <ul class="items" id="cardItems"></ul>
+  <button class="enter" id="enterRoom">← 回到剖面</button>
+  <p class="todo" id="cardTodo" hidden></p>
+</aside>
+
+<!-- 剖面导航：房间热区、说明和图例 -->
+<div id="night" aria-hidden="true"></div>
+<div id="photo" aria-hidden="true"></div>
+<div id="hits"></div>
+<div id="tip" aria-hidden="true"><span></span><em>进入 →</em></div>
+<aside class="navPanel" id="navPanel" hidden>
+  <p class="eyebrow" id="navEyebrow"></p>
+  <h2 id="navTitle"></h2>
+  <p class="body" id="navBody"></p>
+  <div class="legend" id="legend"></div>
+</aside>
+
+<!-- 滚动轨道 -->
+<main id="track"></main>
+
+<!-- 房间全景 -->
+<div class="room" id="room" hidden>
+  <canvas id="pano"></canvas>
+  <div id="hotspots"></div>
+  <div class="roomBar">
+    <button id="leaveRoom">← 回到剖面</button>
+    <span id="roomName"></span>
+    <button id="toggleCheck">体检</button>
+  </div>
+  <p class="roomHint">拖动环顾四周，点击圆点查看</p>
+  <div class="pop" id="pop" hidden>
+    <button class="x" id="popClose" aria-label="关闭">×</button>
+    <p class="eyebrow" id="popEyebrow"></p>
+    <h3 id="popTitle"></h3>
+    <p id="popBody"></p>
+    <a id="popLink" target="_blank" rel="noopener" hidden></a>
+  </div>
+</div>
+
+<!-- 速览 -->
+<div class="quick" id="quick" hidden>
+  <div class="sheet">
+    <button class="x" id="closeQuick" aria-label="关闭">×</button>
+    <p class="eyebrow">速览</p>
+    <h2>苏鑫雨 Xinyu Su</h2>
+    <p class="lead">AI 产品经理。建筑学出身，研究怎么评价空间，也在做生成空间的产品。</p>
+    <h4>现在</h4>
+    <p>深圳生境科技 · 2025 年 7 月至今<br>负责 SenHOME 网页端：先做产品与项目管理，后独立完成开发。<br><a href="https://tools.senhome-ai.cn" target="_blank" rel="noopener">tools.senhome-ai.cn</a></p>
+    <h4>论文（均为第一作者）</h4>
+    <ul>
+      <li>HiSQ-Bench: A Human-Centered Benchmark for Indoor Scene Generation Quality · eCAADe 2026</li>
+      <li>SceneHub: Synthesizing High-Variability Interior Data through User Collaboration · CAADRIA 2026</li>
+      <li>ZoeLength: Indoor measurement from a single interior image · eCAADe 2024</li>
+      <li>Text to Terminal: Generating airport terminal layout with large-scale language-image models · eCAADe 2024</li>
+    </ul>
+    <h4>教育</h4>
+    <p>华南理工大学 · 建筑设计 · 硕士（2025 年 7 月毕业）<br>厦门大学 · 建筑学 · 本科</p>
+    <h4>联系</h4>
+    <p class="todoInline">【占位】邮箱 · 简历 PDF</p>
+  </div>
+</div>
+
+<div class="loading" id="loading">正在展开图纸…</div>
+<script type="module" src="main.js?v=72"></script>
+</body>
+</html>
